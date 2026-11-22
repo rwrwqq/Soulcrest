@@ -6,6 +6,11 @@ Minimap-/Weltkarten-Overlay wie die Cube-Spots, mit Entfernung und Höhe, und ei
 jeden neuen Cube. Erkennung und Alarm stammen aus [Cube Radar](https://github.com/dr89mh/aion2-cube-radar)
 (GPL-3.0), siehe `THIRD_PARTY_NOTICES.md`.
 
+**Stand:** Soulcrest **0.18.4** (NewAge-BD/Soulcrest, Tag `v0.18.4`) + Cube-Erkennung aus Cube Radar
+**0.10.1** (dr89mh/aion2-cube-radar, `c746540`). Die Cube-Logik (Records, Status, Templates, Sende-Radius)
+ist seit Cube Radar 0.8.2 unverändert; spätere Cube-Radar-Versionen haben nur den Pfeil-Modus und ein
+Gegner-Radar ergänzt, die hier nicht enthalten sind.
+
 ## Wie es funktioniert
 
 - Soulcrest liest den Server→Client-Verkehr bereits passiv mit Npcap (Soul-Tracker, Loot-Tracker).
