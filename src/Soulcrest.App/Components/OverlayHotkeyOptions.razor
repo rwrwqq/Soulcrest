@@ -12,7 +12,7 @@
             <div class="overlay-hotkey-group" @key="group.Key">
                 <div class="overlay-hotkey-heading">
                     <strong>@UiText.T(group.Key)</strong>
-                    @if (ShowVisibility && group.FirstOrDefault(action => !action.Unlock) is { } visibility)
+                    @if (ShowVisibility && group.FirstOrDefault(action => !action.Unlock && action.Command is null) is { } visibility)
                     {
                         <label><input type="checkbox" checked="@OverlayHotkeys.IsVisible(Settings.Current, visibility.Id)" @onchange="e => SetVisible(visibility.Id, e.Value is true)" />@UiText.T("Anzeigen")</label>
                     }
@@ -20,7 +20,7 @@
                 @foreach (var action in group)
                 {
                     <div class="overlay-hotkey-row" @key="action.Id">
-                        <span id="hotkey-label-@action.Id">@UiText.T(action.Unlock ? "Sperren / Entsperren" : "Ein- / Ausblenden")</span>
+                        <span id="hotkey-label-@action.Id">@UiText.T(action.Command ?? (action.Unlock ? "Sperren / Entsperren" : "Ein- / Ausblenden"))</span>
                         <button type="button" class="hotkey-record @(_recording == action.Id ? "recording" : "")" aria-labelledby="hotkey-label-@action.Id" aria-pressed="@(_recording == action.Id)"
                                 @onclick="() => Begin(action.Id)" @onkeydown="e => Record(action.Id, e)" @onkeydown:preventDefault="@(_recording == action.Id)" @onkeydown:stopPropagation="@(_recording == action.Id)" @onblur="Cancel">
                             @(_recording == action.Id ? UiText.T("Tasten drücken …") : Hotkeys.Binding(action.Id)?.Label ?? UiText.T("Nicht belegt"))

@@ -112,3 +112,18 @@ werden dem Anbieter zugeordnet und in der Oberfläche verlinkt. Es wird keine
 freie Weiterverwendungslizenz für dessen Daten oder Inhalte behauptet.
 Die konfigurierbare Netto-Schätzung ist ein Soulcrest-Modell; Angebote sind keine
 bestätigten Verkäufe und keine tatsächlich erhaltenen Kina.
+
+## Cube Radar – Live-Erkennung versteckter Kuben (2026-10-31, aktualisiert auf Cube Radar 0.11.0 am 2026-12-02)
+
+Die Live-Cube-Erkennung und der Alarmton sind portiert aus **Cube Radar** von dr89mh
+(https://github.com/dr89mh/aion2-cube-radar), lizenziert unter der **GNU General Public License v3.0**:
+Objekt-Records (`ObjectMessages.cs`, `Wire.cs`, dieses wiederum abgeleitet von
+cyberbadger6969/aion2-dps-meter, GPL-3.0), Cube-Statuslogik (`RadarEngine.cs`), Cube-Signaturen
+(`config/cubes.json`), Zweiton-Piepton (`WavVolume.cs`, `CubeSound.cs`), Ausblenden und Verfall von Cubes
+(`RadarEngine.cs` 0.11.0) sowie die Testframes aus `fixtures/cubes/`. Betroffene Dateien tragen einen Herkunftshinweis im Kopf:
+`src/Soulcrest.Core/Network/HiddenCubes/*`, `src/Soulcrest.App/Services/HiddenCubeSound.cs`,
+`tests/Soulcrest.Core.Tests/HiddenCubeRadarTests.cs`. Lizenztext: https://www.gnu.org/licenses/gpl-3.0.txt
+
+Hinweis: GPL-3.0 und die PolyForm-Noncommercial-Lizenz von Soulcrest sind nicht miteinander
+vereinbar. Ein Build mit diesen Dateien ist für die private Nutzung gedacht und darf nicht
+weiterverbreitet werden, solange beide Rechteinhaber nichts anderes erlauben.

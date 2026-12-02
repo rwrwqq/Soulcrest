@@ -164,6 +164,7 @@ public sealed class MainForm : Form
                 { RarityAlerts = settings.LootDropRarityAlerts };
         }));
         services.AddSingleton<BossRushService>();
+        services.AddSingleton<LiveHiddenCubeService>();
         services.AddSingleton<AlertsService>();
         services.AddSingleton<AlertSoundPlayer>();
         services.AddSingleton<FarmedTargetCleaner>();
@@ -298,7 +299,8 @@ public sealed class MainForm : Form
             _services.GetRequiredService<MapTargetsService>(),
             _settings,
             _services.GetRequiredService<ProgressService>(),
-            _services.GetRequiredService<BossRushService>());
+            _services.GetRequiredService<BossRushService>(),
+            _services.GetRequiredService<LiveHiddenCubeService>()); // live Hidden Cube radar on the same minimap overlay
         _overlayInteractionTimer.Tick += (_, _) => UpdateOverlayInteractionState();
         OverlayInteraction.Changed += ScheduleOverlayInteraction;
         _placement = _services.GetRequiredService<OverlayPlacementService>();
@@ -721,6 +723,7 @@ public sealed class MainForm : Form
             case "event-timeline.unlock": if (_eventTimelineOverlay.Visible) _eventTimelineOverlay.ToggleManualInteractionFromHotkey(); return;
             case "boss.unlock": if (_bossOverlay.Visible) _bossOverlay.ToggleManualInteractionFromHotkey(); return;
             case "leveling.unlock": if (_levelingOverlay.Visible) _levelingOverlay.ToggleManualInteractionFromHotkey(); return;
+            case OverlayHotkeys.LiveCubeHideNearest: _services.GetRequiredService<LiveHiddenCubeService>().HideNearest(); return;
         }
         _settings.Update(s => OverlayHotkeys.ToggleVisibility(s, action));
         UpdateOverlayState();

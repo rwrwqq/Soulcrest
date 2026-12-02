@@ -135,7 +135,7 @@ public sealed class OverlayHotkeyTests : IDisposable
     public void EachVisibilityShortcutHasAnIndependentPersistedSwitch()
     {
         var settings = new SettingsService();
-        foreach (var action in OverlayHotkeys.Actions.Where(a => !a.Unlock))
+        foreach (var action in OverlayHotkeys.Actions.Where(a => !a.Unlock && a.Command is null))
             settings.Update(s => Assert.True(OverlayHotkeys.ToggleVisibility(s, action.Id)));
         var current = new SettingsService().Current;
         Assert.False(current.OverlayEnabled); Assert.False(current.BossOverlayVisible);

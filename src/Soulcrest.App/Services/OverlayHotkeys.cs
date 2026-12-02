@@ -48,10 +48,17 @@ public sealed record OverlayHotkey(int Key, uint Modifiers)
     }
 }
 
-public sealed record OverlayHotkeyAction(string Id, string Overlay, bool Unlock = false);
+/// <summary>
+/// A global shortcut. <c>Command</c> names a one-shot action (shown as its label) instead of the overlay's
+/// show/hide or lock switch.
+/// </summary>
+public sealed record OverlayHotkeyAction(string Id, string Overlay, bool Unlock = false, string? Command = null);
 
 public static class OverlayHotkeys
 {
+    /// <summary>Live Cube Radar: hide the nearest cube (Cube Radar's Ctrl+Shift+Del).</summary>
+    public const string LiveCubeHideNearest = "map.hide-nearest-cube";
+
     public static IReadOnlyList<OverlayHotkeyAction> Actions { get; } = Array.AsReadOnly(new[]
     {
         new OverlayHotkeyAction("loot.toggle", "Loot / Pets"),
@@ -68,6 +75,7 @@ public static class OverlayHotkeys
         new OverlayHotkeyAction("event-timeline.toggle", "Event-Timeline"),
         new OverlayHotkeyAction("event-timeline.unlock", "Event-Timeline", true),
         new OverlayHotkeyAction("map.toggle", "Karten-Overlay"),
+        new OverlayHotkeyAction(LiveCubeHideNearest, "Karten-Overlay", Command: "Nächsten Live-Cube ausblenden"),
         new OverlayHotkeyAction("daevanion.toggle", "Daevanion-Board"),
         new OverlayHotkeyAction("genus-insight.toggle", "Genus Insight"),
         new OverlayHotkeyAction("genus-insight.unlock", "Genus Insight", true),
